@@ -22,7 +22,7 @@ export function toBurmeseNum(n: number): string {
   return String(n).split("").map((c) => map[c] ?? c).join("");
 }
 
-const levelMeta = [
+export const levelMeta = [
   {
     level: 1,
     name: "အဆင့် ၁ — မူလ",
@@ -188,7 +188,7 @@ export function getLevelMeta(level: number) {
 const START_DATE = "2026-05-09";
 export { START_DATE };
 
-function getRewards(level: number, levelDay: number): string[] {
+export function getRewards(level: number, levelDay: number): string[] {
   switch (level) {
     case 1:
       return [

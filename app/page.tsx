@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { routineData, START_DATE, getLevelMeta, toBurmeseNum } from "./data/routine";
+import { routineData, START_DATE, getLevelMeta, toBurmeseNum, levelMeta, getRewards } from "./data/routine";
 import DayDetail from "./components/DayDetail";
 import CalendarView from "./components/CalendarView";
 import Drawer from "./components/Drawer";
@@ -159,10 +159,6 @@ export default function Home() {
                       {getLevelMeta(todayRoutine.level).name}
                     </span>
                     <span className="text-xs font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <MapPin size={12} />
-                      အပတ်ရာ {toBurmeseNum(getWeekNumber(currentDayIndex))}
-                    </span>
-                    <span className="text-xs font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full flex items-center gap-1">
                       <Layers size={12} />
                       {toBurmeseNum(todayRoutine.reps)} ခေါက်/နေ့
                     </span>
@@ -301,20 +297,8 @@ export default function Home() {
         title="လုပ်ဆောင်ရန် လမ်းညွှန်"
       >
         <div className="space-y-4 text-stone-700 text-sm leading-relaxed">
-          {[
-            { level: 1, title: "စတင်ရန် အဆင့်", name: "အဆင့် ၁ — မူလ", desc: "အေးအေးဆေးဆေးထိုင်လိုက်ပြီး မိမိကိုယ်တိုင်အား ချမ်းသာစွာရှိစေပါဟု မေတ္တာပို့ပါ။", reps: 9, colorSolid: "bg-amber-500", colorBg: "bg-amber-50", colorBorder: "border-amber-200", colorText: "text-amber-800", badgeBg: "bg-amber-100" },
-            { level: 2, title: "အောင်မြင်ရန် အဆင့်", name: "အဆင့် ၂ — အောင်", desc: "ချစ်ခင်ရသော ပုဂ္ဂိုလ်တစ်ဦးကို ရွေးပြီး ချမ်းသာစွာရှိစေပါဟု မေတ္တာပို့ပါ။", reps: 18, colorSolid: "bg-emerald-500", colorBg: "bg-emerald-50", colorBorder: "border-emerald-200", colorText: "text-emerald-800", badgeBg: "bg-emerald-100" },
-            { level: 3, title: "ဝင်ကြေးရန် အဆင့်", name: "အဆင့် ၃ — ဝ", desc: "သူစိမ်း တစ်ဦးကို ရွေးပြီး ချမ်းသာစွာရှိစေပါဟု မေတ္တာပို့ပါ။", reps: 27, colorSolid: "bg-sky-500", colorBg: "bg-sky-50", colorBorder: "border-sky-200", colorText: "text-sky-800", badgeBg: "bg-sky-100" },
-            { level: 4, title: "စိတ်ဓာတ်မြှင့်ရန် အဆင့်", name: "အဆင့် ၄ — စိတ်", desc: "အခက်အခဲရှိသော ပုဂ္ဂိုလ်တစ်ဦးကို ရွေးပြီး ချမ်းသာစွာရှိစေပါဟု မေတ္တာပို့ပါ။", reps: 36, colorSolid: "bg-rose-500", colorBg: "bg-rose-50", colorBorder: "border-rose-200", colorText: "text-rose-800", badgeBg: "bg-rose-100" },
-            { level: 5, title: "ယာဉ်လာဘ ရရှိရန် အဆင့်", name: "အဆင့် ၅ — ယာ", desc: "အရပ်လေးဘက်ရှိ သတ္တဝါအားလုံးသို့ မေတ္တာပို့ပါ။", reps: 45, colorSolid: "bg-violet-500", colorBg: "bg-violet-50", colorBorder: "border-violet-200", colorText: "text-violet-800", badgeBg: "bg-violet-100" },
-            { level: 6, title: "ပညာတတ်မြောက်ရန် အဆင့်", name: "အဆင့် ၆ — ပညာ", desc: "ကမ္ဘာအနှံ့ရှိ သတ္တဝါအားလုံးသို့ ဉာဏ်ပညာပြည့်စုံစေပါဟု မေတ္တာပို့ပါ။", reps: 54, colorSolid: "bg-orange-500", colorBg: "bg-orange-50", colorBorder: "border-orange-200", colorText: "text-orange-800", badgeBg: "bg-orange-100" },
-            { level: 7, title: "ပျင်းလေ့ပယ်ရှားရန် အဆင့်", name: "အဆင့် ၇ — ပျာ", desc: "မိမိကိုယ်တိုင် နှင့် အခြားသူအားလုံး ငြိမ်သက်ချမ်းသာစေပါဟု မေတ္တာပို့ပါ။", reps: 63, colorSolid: "bg-teal-500", colorBg: "bg-teal-50", colorBorder: "border-teal-200", colorText: "text-teal-800", badgeBg: "bg-teal-100" },
-            { level: 8, title: "သူကြီးအား မေတ္တာပို့ရန်", name: "အဆင့် ၈ — သူကြီး", desc: "လမ်းညွှန်ပေးဖူးသော ဆရာသမားအားလုံးသို့ မေတ္တာပို့ပါ။", reps: 72, colorSolid: "bg-cyan-500", colorBg: "bg-cyan-50", colorBorder: "border-cyan-200", colorText: "text-cyan-800", badgeBg: "bg-cyan-100" },
-            { level: 9, title: "မောက်မာမှု ပယ်ရှားရန်", name: "အဆင့် ၉ — အထောင်ပြန်ထွက်", desc: "မိမိနှင့် အခြားသူအားလုံး ချမ်းသာစွာရှိစေပါဟု နှလုံးသားမှ ပို့ပါ။", reps: 81, colorSolid: "bg-fuchsia-500", colorBg: "bg-fuchsia-50", colorBorder: "border-fuchsia-200", colorText: "text-fuchsia-800", badgeBg: "bg-fuchsia-100" },
-            { level: 10, title: "စိတ်သိမ်းရန် အဆင့်", name: "အဆင့် ၁၀ — စိတ်သိမ်း", desc: "အရပ်လေးဘက်သို့ သတ္တဝါအားလုံးသို့ စိတ်အတွင်းမှ မေတ္တာပို့ပါ။", reps: 90, colorSolid: "bg-lime-500", colorBg: "bg-lime-50", colorBorder: "border-lime-200", colorText: "text-lime-800", badgeBg: "bg-lime-100" },
-            { level: 11, title: "မုန် / တန်ပြန်ရန် အဆင့်", name: "အဆင့် ၁၁ — မုန် / တန်ပြန်", desc: "ကုသိုလ်ကို ဆင်ခြင်ပြီး သတ္တဝါအားလုံးသို့ မေတ္တာပို့ပါ။", reps: 99, colorSolid: "bg-indigo-500", colorBg: "bg-indigo-50", colorBorder: "border-indigo-200", colorText: "text-indigo-800", badgeBg: "bg-indigo-100" },
-            { level: 12, title: "အလွန်စိတ်အောင် အဆင့်", name: "အဆင့် ၁၂ — အလွန်စိတ်အောင်", desc: "ကမ္ဘာတစ်ဝှန်းလုံး သတ္တဝါအားလုံး ချမ်းသာငြိမ်သက်စေပါဟု ပို့ပါ။", reps: 108, colorSolid: "bg-red-500", colorBg: "bg-red-50", colorBorder: "border-red-200", colorText: "text-red-800", badgeBg: "bg-red-100" },
-          ].map((l) => {
+          {levelMeta.map((l) => {
+            const rewards = getRewards(l.level, 1);
             const isActive = todayRoutine ? todayRoutine.level === l.level : false;
             const isPast = todayRoutine ? todayRoutine.level > l.level : false;
             return (
@@ -334,9 +318,9 @@ export default function Home() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <h4 className="font-bold text-stone-900 text-sm">{l.title} ({l.name})</h4>
+                      <h4 className="font-bold text-stone-900 text-sm">{l.name}</h4>
                       {isActive && (
-                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${l.badgeBg} ${l.colorText}`}>
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${l.colorBg} ${l.colorText}`}>
                           လက်ရှိ
                         </span>
                       )}
@@ -346,7 +330,11 @@ export default function Home() {
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-stone-600 leading-relaxed">{l.desc}</p>
+                    <ul className="text-sm text-stone-600 leading-relaxed space-y-1">
+                      {rewards.map((reward, i) => (
+                        <li key={i}>• {reward}</li>
+                      ))}
+                    </ul>
                     <p className={`text-xs font-medium mt-1 ${l.colorText}`}>
                       တစ်နေ့ {toBurmeseNum(l.reps)} ခေါက်၊ ၉ ရက်
                     </p>

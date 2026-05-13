@@ -176,7 +176,7 @@ export default function CalendarView({ routineData, currentDayIndex, onSelectDay
                       {meta.name}
                     </p>
                     <p className="text-xs text-stone-500">
-                      နေ့ {toBurmeseNum(currentRoutine.levelDay)} / ၉ — {meta.reps} ခေါက်/နေ့
+                      နေ့ {toBurmeseNum(currentRoutine.levelDay)} / ၉ — {toBurmeseNum(meta.reps)} ခေါက်/နေ့
                     </p>
                   </div>
                 </>
@@ -241,12 +241,17 @@ export default function CalendarView({ routineData, currentDayIndex, onSelectDay
             >
               <span className={textClass}>{toBurmeseNum(cell.date)}</span>
               {routine && (
-                <span className={`text-[10px] mt-0.5 ${textClass}`}>
-                  {toBurmeseNum(routine.levelDay)}
-                </span>
+                <div className="mt-3 flex flex-col gap-1">
+                  <span className={`text-[10px] ${textClass}`}>
+                    အဆင့်{toBurmeseNum(routine.level)}
+                  </span>
+                  <span className={`text-[10px] ${textClass}`}>
+                    {toBurmeseNum(routine.levelDay)} ရက်မြောက်နေ့
+                  </span>
+                </div>
               )}
               {cell.isCompleted && (
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-0.5" />
+                <span className="text-lg mt-1">🪷</span>
               )}
             </button>
           );
